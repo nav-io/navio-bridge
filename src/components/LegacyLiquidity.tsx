@@ -33,7 +33,7 @@ const fmt = (v: bigint, dec: number, digits = 4) =>
  * and can be burned via the withdraw form below. Renders nothing for wallets
  * with no legacy position.
  */
-export function LegacyLiquidity() {
+export function LegacyLiquidity({ swapClosed = false }: { swapClosed?: boolean }) {
   const { address } = useAccount();
   const chainId = useChainId();
   const cfg = LEGACY_LIQUIDITY[chainId];
@@ -147,8 +147,9 @@ export function LegacyLiquidity() {
       <div>
         <div className="mono text-[10px] tracking-[0.24em] uppercase text-neon-green">legacy liquidity found</div>
         <p className="mt-2 text-sm text-white/60">
-          This wallet still has {TOKEN_NAME}/BNB liquidity from the old bridge program. Exit it here, then burn the
-          freed {TOKEN_NAME} below.
+          This wallet still has {TOKEN_NAME}/BNB liquidity from the old bridge program. {swapClosed
+            ? 'You can still exit it here. The swap is closed, so do not burn the wNAV you get back.'
+            : 'Exit it here, then burn the freed wNAV below.'}
         </p>
       </div>
 
