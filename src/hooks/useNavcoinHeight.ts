@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 const ELECTRUM_WSS =
   (import.meta.env.VITE_NAVCOIN_ELECTRUM_WSS as string | undefined) ||
-  'wss://electrum3.nav.community:40004';
+  'wss://electrum.nav.community:40004';
 
 const CACHE_KEY = 'navio-bridge.navcoin-height.v1';
 const REFRESH_MS = 60_000;
