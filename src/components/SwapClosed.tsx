@@ -1,3 +1,4 @@
+import { LegacyLiquidity } from './LegacyLiquidity';
 import { SwapCountdown } from './SwapCountdown';
 import { Panel } from './Panel';
 
@@ -15,6 +16,8 @@ export function SwapClosed() {
           Do not burn wNAV. Burns made after the close are not paid out in NAVIO.
         </p>
       </Panel>
+      {/* Own-funds LP exit; renders nothing for wallets without a position. */}
+      <LegacyLiquidity swapClosed />
     </div>
   );
 }

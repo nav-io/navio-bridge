@@ -4,7 +4,6 @@ import { DepositPage } from './pages/Deposit';
 import { WithdrawPage } from './pages/Withdraw';
 import { AuditPage } from './pages/Audit';
 import { EmptyState } from './components/Panel';
-import { LegacyLiquidity } from './components/LegacyLiquidity';
 import { SwapClosed } from './components/SwapClosed';
 import { SwapCountdown } from './components/SwapCountdown';
 import { useSwapPhase } from './hooks/useSwapPhase';
@@ -23,15 +22,7 @@ function DepositRoute() {
 /** Withdraw is only available while the swap window is open. */
 function WithdrawRoute() {
   const { phase, started, ready } = useSwapPhase();
-  if (phase === 'ended') {
-    return (
-      <div className="space-y-4">
-        <SwapClosed />
-        {/* Unstaking / removing LP only touches the user's own funds. */}
-        <LegacyLiquidity swapClosed />
-      </div>
-    );
-  }
+  if (phase === 'ended') return <SwapClosed />;
   if (started) return <WithdrawPage />;
   return (
     <div className="space-y-4">

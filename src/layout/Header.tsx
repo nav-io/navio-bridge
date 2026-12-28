@@ -11,9 +11,12 @@ const navLinks = [
 ];
 
 export function Header() {
-  // Withdraw (burn wNAV → redeem NAV) only makes sense once the swap is live.
-  const { started } = useSwapPhase();
-  const links = navLinks.filter((l) => l.to !== '/withdraw' || started);
+  // Withdraw (burn wNAV → redeem NAV) only makes sense while the swap is live.
+  const { phase, started } = useSwapPhase();
+  const ended = phase === 'ended';
+  const links = navLinks
+    .filter((l) => l.to !== '/withdraw' || (started && !ended))
+    .map((l) => (l.to === '/' && ended ? { ...l, label: 'Bridge' } : l));
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-navy/80 backdrop-blur-xl">
